@@ -1,0 +1,128 @@
+{
+  "//": "Field reference: ./config.schema.md",
+  "sprint": "quality-review",
+  "branch": "quality-review",
+  "pushBranch": "quality-review",
+  "protectedBranch": "main",
+  "mode": "code",
+  "sourceDir": "src/",
+  "paths": {
+    "stateDir": "notes/sprint",
+    "board": "notes/sprint/board.json",
+    "boardArchive": "notes/sprint/board.archive.json",
+    "currentBatch": "notes/sprint/current-batch.json",
+    "triageInput": "notes/sprint/triage-input.json",
+    "resume": "notes/sprint/RESUME.md",
+    "wavesDir": "notes/sprint/waves",
+    "orchestrator": "cc-autopilot/orchestrator.md"
+  },
+  "code": {
+    "surfaces": [
+      "core",
+      "public-interface"
+    ]
+  },
+  "exercise": "npm test",
+  "gates": {
+    "build": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "npm test"
+  },
+  "verifyGates": {
+    "typecheck": "tsc --noEmit",
+    "test": "npm test"
+  },
+  "//codeRules": "Optional: the repo's code conventions a fix worker must obey (module boundaries, public-API surface, error-handling style), injected verbatim into the worker prompt. Empty falls back to 'follow the repo's existing conventions'.",
+  "codeRules": "",
+  "//bar": "The quality bar this sprint holds every card to; the judges measure against it verbatim. This is a sensible STARTER default (like the judge roster): it runs as-is, but replace it with your project's real code standard, e.g. 'small, composable units; a stable, documented public API; no dead code or needless abstraction; every error path returns a clear, actionable message; help text and comments read right'.",
+  "bar": "Correct, clear, and fast; no regressions; consistent with the rest of the project.",
+  "//doctrine": "The project's non-negotiable invariants the panel must build WITH and never relitigate. Starter default: state what must remain true across behavior, interfaces, data, and architecture for YOUR project.",
+  "doctrine": "Preserve existing behavior, interfaces, and architecture unless a card explicitly changes them; never break what already works.",
+  "//guardrails": "Closed questions the sprint must NOT relitigate; a judge that flags one is dropped to wontfix. One line per settled decision. Empty by default: add your own.",
+  "guardrails": [],
+  "//verbs": "Optional terminology and naming canon for APIs, commands, documentation, and diagnostics.",
+  "verbs": "",
+  "//panel": "Code mode convenes every code-applicable judge by default (the seats that work without a rendered surface). Drop any seat you don't want firing on every card.",
+  "panel": {
+    "audit": [
+      "software-engineer",
+      "product-distiller",
+      "systems-simplifier",
+      "english-professor",
+      "security-auditor",
+      "performance-engineer",
+      "test-coverage-auditor",
+      "docs-onboarding-steward",
+      "release-engineer",
+      "information-theorist",
+      "observability-steward",
+      "privacy-identity-steward",
+      "fixture-curator"
+    ],
+    "generate": [
+      "software-engineer",
+      "product-distiller",
+      "systems-simplifier",
+      "english-professor",
+      "security-auditor",
+      "performance-engineer",
+      "test-coverage-auditor",
+      "docs-onboarding-steward",
+      "release-engineer",
+      "information-theorist",
+      "observability-steward",
+      "privacy-identity-steward",
+      "fixture-curator"
+    ]
+  },
+  "idPrefixBySurface": {
+    "core": "CORE",
+    "public-interface": "API"
+  },
+  "verifyRouting": {
+    "panelArbiter": "product-distiller",
+    "byFile": [
+      {
+        "match": [
+          "test",
+          "__tests__",
+          ".test.",
+          ".spec."
+        ],
+        "seat": "software-engineer"
+      },
+      {
+        "match": [
+          "readme",
+          "docs",
+          "guide",
+          "help"
+        ],
+        "seat": "english-professor"
+      }
+    ],
+    "byTitle": [
+      {
+        "match": [
+          "copy",
+          "help text",
+          "error message",
+          "documentation",
+          "wording",
+          "naming"
+        ],
+        "seat": "english-professor"
+      },
+      {
+        "match": [
+          "simplify",
+          "complexity",
+          "dead code",
+          "duplication",
+          "abstraction"
+        ],
+        "seat": "systems-simplifier"
+      }
+    ]
+  }
+}

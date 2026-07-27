@@ -1,0 +1,25 @@
+{
+  "name": "cc-autopilot",
+  "description": "Autonomous judge agents fix your app's debt, build what's missing, and verify every change through a browser or gate suite before it lands, then find the next thing and keep going until you say stop. Each fixer owns a file-disjoint slice of the tree, so no two can ever collide, and nothing unverified reaches git. A Claude Code plugin.",
+  "version": "0.3.0",
+  "author": {
+    "name": "George Botev"
+  },
+  "homepage": "https://github.com/gbotev1/cc-autopilot",
+  "repository": "https://github.com/gbotev1/cc-autopilot",
+  "license": "Apache-2.0",
+  "keywords": [
+    "claude-code-plugin",
+    "claude-code",
+    "claude",
+    "anthropic",
+    "multi-agent",
+    "agent-orchestration",
+    "autonomous",
+    "code-review",
+    "code-quality",
+    "llm-judge",
+    "judge-panel",
+    "parallel-agents"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "name": "cc-autopilot",
+  "version": "0.3.0",
+  "description": "Autonomous judge agents fix your app's debt, build what's missing, and verify every change through a browser or gate suite before it lands, then find the next thing and keep going until you say stop. Each fixer owns a file-disjoint slice of the tree, so no two can ever collide, and nothing unverified reaches git. A Claude Code plugin.",
+  "type": "module",
+  "bin": {
+    "cc-autopilot": "scripts/init.mjs",
+    "cc-autopilot-doctor": "scripts/check-config.mjs"
+  },
+  "scripts": {
+    "test": "node scripts/selftest-run.mjs",
+    "doctor": "node scripts/check-config.mjs",
+    "gen-panel": "node scripts/gen-panel.mjs",
+    "tags": "node scripts/tags.mjs",
+    "lint": "eslint scripts workflows --no-error-on-unmatched-pattern",
+    "typecheck": "tsc --noEmit",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "plugin:validate": "if command -v claude >/dev/null 2>&1; then claude plugin validate .; else echo 'claude CLI not found; skipping plugin validation.'; fi",
+    "prepublishOnly": "npm test && npm run lint && npm run typecheck && npm run format:check && npm run plugin:validate"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "claude-code-plugin",
+    "claude-code",
+    "claude",
+    "anthropic",
+    "ai-agents",
+    "autonomous-agents",
+    "coding-agent",
+    "multi-agent",
+    "subagents",
+    "agent-orchestration",
+    "agentic",
+    "autonomous",
+    "code-review",
+    "code-quality",
+    "llm",
+    "llm-judge",
+    "judge-panel",
+    "parallel-agents",
+    "automation",
+    "developer-tools",
+    "orchestrator",
+    "claude-code-skill"
+  ],
+  "license": "Apache-2.0",
+  "author": "George Botev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gbotev1/cc-autopilot.git"
+  },
+  "homepage": "https://github.com/gbotev1/cc-autopilot#readme",
+  "bugs": {
+    "url": "https://github.com/gbotev1/cc-autopilot/issues"
+  },
+  "//": [
+    "devDependencies are exact-pinned: the five gate tools must give byte-identical verdicts across CI runs and local checkouts.",
+    "@types/node stays on the 22.x line so typecheck enforces the engines.node >=22 floor (a newer types major would let 23+ APIs slip through)."
+  ],
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.0",
+    "eslint": "10.5.0",
+    "prettier": "3.8.4",
+    "typescript": "6.0.3"
+  },
+  "files": [
+    "scripts",
+    "!scripts/selftest*.mjs",
+    "!scripts/tags.mjs",
+    "workflows",
+    "skills",
+    "agents",
+    ".claude-plugin",
+    "orchestrator.md",
+    "board.schema.md",
+    "config.schema.md",
+    "enforcement-ledger.md",
+    "cc-autopilot.config.example.json",
+    "cc-autopilot.config.code-example.json",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md"
+  ]
+}

@@ -1,0 +1,80 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    # normalizePath lowercases on every platform, but only a case-insensitive FS (the macOS and
+    # Windows default) actually exercises the collision that lowercasing guards against: two
+    # differently-cased scopes mapping to the same real file. So macos-latest is what proves the
+    # guard against a real such FS; Linux's case-sensitive FS never triggers the collision.
+    # windows-latest is load-bearing like the others: the suites pass on it (canonicalDir
+    # expands 8.3 short names via realpathSync.native, the flow fixtures pin core.autocrlf off,
+    # and the POSIX-only git shim checks skip themselves), so a Windows failure fails the build.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v5
+
+      # CONTRIBUTING.md bans em and en dashes in code, comments, and docs. The banned
+      # characters are spelled as PCRE escapes (U+2013, U+2014) so this file itself stays free
+      # of them; box-drawing rules (U+2500) are unaffected. A git grep hit fails the build, a
+      # clean miss (exit 1) passes, and any other git failure is surfaced as its own error.
+      - name: dash ban (no em or en dashes in tracked files)
+        shell: bash
+        run: |
+          status=0
+          git grep -nIP '\x{2013}|\x{2014}' -- . || status=$?
+          if [ "$status" -eq 0 ]; then
+            echo "em or en dash found in tracked files; CONTRIBUTING.md bans them." >&2
+            exit 1
+          elif [ "$status" -ne 1 ]; then
+            echo "git grep failed (exit $status)." >&2
+            exit "$status"
+          fi
+          echo "no em or en dashes in tracked files."
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      # The engine itself is dependency-free, so the self-test runs before any install.
+      - run: npm test
+
+      # Dev-only tooling (Prettier + ESLint) for the lint/format gate.
+      - run: npm ci
+
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+
+      # Best-effort plugin validation: the `claude` CLI is not available on the runner, so
+      # skip cleanly when it is missing rather than failing the build.
+      - name: claude plugin validate (best-effort)
+        # Pin bash so the `command -v` guard runs identically on the windows-latest runner
+        # (whose default shell is PowerShell); bash ships on every GitHub-hosted runner.
+        shell: bash
+        run: |
+          if command -v claude >/dev/null 2>&1; then
+            claude plugin validate .
+          else
+            echo "claude CLI not found; skipping plugin validation."
+          fi
+
+      # Confirm the published tarball is well-formed and ships only the intended files.
+      - run: npm pack --dry-run

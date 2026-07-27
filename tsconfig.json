@@ -1,0 +1,52 @@
+{
+  // Type-CHECK only, no emit: cc-autopilot ships as dependency-free Node ESM, so TypeScript is a
+  // DEV tool (devDependency) that type-checks the existing .mjs/.js via JSDoc. It never compiles or
+  // produces output, and adds NO runtime dependency. `npm run typecheck` runs `tsc --noEmit`; CI and
+  // prepublishOnly gate on it. The source stays plain .mjs that `node` runs directly.
+  "compilerOptions": {
+    // Node ≥22 ESM: modern target, native ESM module resolution (the "nodenext" pair).
+    "target": "es2023",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["es2023"],
+    "types": ["node"],
+
+    // Check the JS we author; do not emit. allowJs lets tsc read .mjs/.js; checkJs turns on the
+    // diagnostics; noEmit makes this a pure linter pass.
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+
+    // ── Strictness: the strictest level that is reasonable for JSDoc-typed JS ──────────────────
+    // `strict` turns on the full family (noImplicitAny, strictNullChecks, strictFunctionTypes,
+    // strictBindCallApply, strictPropertyInitialization, noImplicitThis, useUnknownInCatchVariables,
+    // alwaysStrict). The extras below are the high-value additions that catch real bugs in THIS
+    // codebase's idiom (untrusted-JSON indexing, switch fallthrough, unused bindings).
+    "strict": true,
+    "noUncheckedIndexedAccess": true, // arr[i]/obj[k] is T | undefined: forces a guard on every JSON/index read (the bug class this repo has)
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "exactOptionalPropertyTypes": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    "forceConsistentCasingInFileNames": true,
+    "useUnknownInCatchVariables": true,
+
+    // Index-signature values must be accessed explicitly, optional properties cannot silently
+    // receive undefined, and unused bindings fail the type gate.
+
+    "resolveJsonModule": true
+  },
+  // Check the engine scripts AND the generated workflows. The workflows mix `export const meta` with a
+  // top-level `return` inside a Workflow-engine wrapper that injects `agent`/`Workflow`/`phase`; that
+  // shape no parser accepts standalone, so eslint ignores them. However, tsc with checkJs CAN read them as
+  // modules, and we supply the injected globals via a workflow-globals.d.ts ambient declaration so the
+  // top-level `return` and the injected names type-check instead of erroring.
+  "include": ["scripts/**/*.mjs", "scripts/**/*.d.ts", "workflows/**/*.js", "workflows/**/*.d.ts"],
+  "exclude": ["node_modules"]
+}

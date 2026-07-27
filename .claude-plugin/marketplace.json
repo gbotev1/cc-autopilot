@@ -1,0 +1,15 @@
+{
+  "name": "cc-autopilot",
+  "description": "Autonomous judge agents fix your app's debt, build what's missing, and verify every change through a browser or gate suite before it lands, then find the next thing and keep going until you say stop. Each fixer owns a file-disjoint slice of the tree, so no two can ever collide, and nothing unverified reaches git. A Claude Code plugin.",
+  "owner": {
+    "name": "George Botev",
+    "url": "https://github.com/gbotev1"
+  },
+  "plugins": [
+    {
+      "name": "cc-autopilot",
+      "source": "./",
+      "description": "Autonomous judge agents fix your app's debt, build what's missing, and verify every change through a browser or gate suite before it lands, then find the next thing and keep going until you say stop. Each fixer owns a file-disjoint slice of the tree, so no two can ever collide, and nothing unverified reaches git. A Claude Code plugin."
+    }
+  ]
+}

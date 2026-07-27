@@ -1,0 +1,32 @@
+# Files whose formatting is part of their authored or generated contract.
+
+# Dependencies and build artifacts.
+node_modules/
+*.tgz
+
+# License text is verbatim legal boilerplate; never touch it.
+LICENSE
+NOTICE
+
+# Workflow scripts are dispatched by the Claude Code engine: they mix `export const meta`
+# with a top-level `return` and carry a generated fenced config region the engine rewrites
+# per run. Prettier (like ESLint) would fight that hybrid, so it is left alone.
+workflows/
+
+# Docs use deliberate emphasis (`*word*`) and manual line wrapping that Prettier would
+# rewrite (`*` to `_`, re-flowing prose). House style wins here.
+*.md
+
+# Example config JSON is intentionally expanded (one array element per line) for readability
+# as documentation. Prettier would collapse short arrays onto one line.
+cc-autopilot.config.example.json
+cc-autopilot.config.code-example.json
+
+# Engine scripts with long fixture and diagnostic lines that are intentionally kept intact.
+# Listing them explicitly keeps newly added scripts under the format check.
+scripts/assert-diff.mjs
+scripts/check-config.mjs
+scripts/check-wired.mjs
+scripts/gen-fix-batch.mjs
+scripts/selftest.mjs
+scripts/verify-gates.mjs

@@ -1,0 +1,17 @@
+# Normalize line endings to LF on checkout for every platform. Without this, a Windows
+# checkout (core.autocrlf=true on GitHub's windows-latest runner) rewrites text files to
+# CRLF, which makes `prettier --check` (endOfLine: "lf") flag every file and fail the gate.
+# Forcing LF keeps the working tree byte-identical across Linux, macOS, and Windows.
+* text=auto eol=lf
+
+# Explicitly treat the source and config types as text (belt-and-suspenders for files git
+# might otherwise sniff as binary).
+*.mjs   text eol=lf
+*.js    text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+
+# Lockfiles and snapshots: text, LF.
+package-lock.json text eol=lf

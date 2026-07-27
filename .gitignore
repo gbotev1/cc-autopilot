@@ -1,0 +1,10 @@
+# node
+node_modules/
+npm-debug.log*
+*.tgz
+# a consumer's live config never belongs in the engine repo (the .example ships)
+cc-autopilot.config.json
+# local Claude Code session state (scheduled-task locks etc.), never part of the engine
+.claude/
+# macOS Finder cruft
+.DS_Store
